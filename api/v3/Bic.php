@@ -174,7 +174,7 @@ function civicrm_api3_bic_update($params) {
     // and execute update for each
     // TODO: process errors
     $result[$country] = $parser->update();
-    $total_count += $result[$country]['count'];
+    $total_count += $result[$country]['count'] ?? $result[$country]['count_processed'] ?? 0;
   }
 
   $null = NULL;

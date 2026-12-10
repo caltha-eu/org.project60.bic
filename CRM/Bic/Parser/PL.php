@@ -39,7 +39,7 @@ class CRM_Bic_Parser_PL extends CRM_Bic_Parser_Parser {
       // convert to UTF8 - original encoding is IBM Latin 2 (CP852)
       $line = iconv('CP852', 'UTF-8', $line);
       // it's tab delimited file with a lot of extra whitespace - splitting, trimming
-      $data[] = array_map('trim', str_getcsv($line, "\t"));
+      $data[] = array_map('trim', str_getcsv($line, "\t", '"', ''));
       $count++;
     }
 
